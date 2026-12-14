@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJuZXJ2IGNvZGUiPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgcng9IjciIGZpbGw9IiMwQTBBMEMiIHN0cm9rZT0iIzIyMjIyOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNOSAxOC41YzEuMy0zIDIuOC0zIDQuMiAwczIuOSAzIDQuMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNDNEI1RjUiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjIuNSAxMi44IDE4LjYgMjMuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzRCNUY1IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<title>nerv code — год без кода руками</title>
+<meta name="description" content="привет, я никита. строю продукты, ботов и автоматизации через ии-агентов (opencode, deepseek, kimi), тестирую модели на реальных задачах и делюсь рабочими конфигами в телеграм-канале.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nervcode.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nerv code">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://nervcode.github.io/">
+<meta property="og:title" content="nerv code — год без кода руками">
+<meta property="og:description" content="привет, я никита. строю продукты, ботов и автоматизации через ии-агентов (opencode, deepseek, kimi), тестирую модели на реальных задачах и делюсь рабочими конфигами в телеграм-канале.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="nerv code — год без кода руками">
+<meta name="twitter:description" content="привет, я никита. строю продукты, ботов и автоматизации через ии-агентов (opencode, deepseek, kimi), тестирую модели на реальных задачах и делюсь рабочими конфигами в телеграм-канале.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap&amp;subset=cyrillic" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        base: 'rgb(var(--c-base) / <alpha-value>)',
+        panel: 'rgb(var(--c-panel) / <alpha-value>)',
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        acid: '#C4B5F5',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        warn: '#F59E0B',
+        term: 'rgb(var(--c-term) / <alpha-value>)',
+        termbar: 'rgb(var(--c-termbar) / <alpha-value>)',
+        termfoot: 'rgb(var(--c-termfoot) / <alpha-value>)',
+        track: 'rgb(var(--c-track) / <alpha-value>)'
+      },
+      transitionDuration: {
+        DEFAULT: '350ms'
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<script>
+(function () {
+  var theme = 'dark';
+  try {
+    if (localStorage.getItem('nervcode-theme') === 'light') theme = 'light';
+  } catch (e) {}
+  document.documentElement.classList.toggle('light', theme === 'light');
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+  :root {
+    --c-base: 10 10 12;
+    --c-panel: 18 18 22;
+    --c-line: 34 34 40;
+    --c-ink: 228 228 231;
+    --c-muted: 113 113 122;
+    --c-accent: 196 181 245;
+    --c-term: 12 13 16;
+    --c-termbar: 20 20 25;
+    --c-termfoot: 8 8 10;
+    --c-track: 42 42 49;
+    color-scheme: dark;
+  }
+  html.light {
+    --c-base: 248 250 252;
+    --c-panel: 255 255 255;
+    --c-line: 226 232 240;
+    --c-ink: 15 23 42;
+    --c-muted: 71 85 105;
+    --c-accent: 109 40 217;
+    --c-term: 241 245 249;
+    --c-termbar: 226 232 240;
+    --c-termfoot: 241 245 249;
+    --c-track: 203 213 225;
+    color-scheme: light;
+  }
+  html { background: rgb(var(--c-base)); transition: background-color .35s ease, color .35s ease; }
+  body { -webkit-font-smoothing: antialiased; transition: background-color .35s ease, color .35s ease; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { overflow-wrap: break-word; }
+  pre, code { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .terminal, .terminal * { overflow-wrap: anywhere; }
+  button { min-height: 44px; }
+  footer a { display: inline-flex; min-height: 44px; align-items: center; }
+  body, header, footer, section, article, details, summary, a, button, div, span, p, h1, h2, h3, dt, dd, li, svg, i {
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+  }
+  ::selection { background: #C4B5F5; color: #0A0A0C; }
+  .grid-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgb(var(--c-line)) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  .glow {
+    background: radial-gradient(60% 60% at 50% 0%, rgb(var(--c-accent) / .14), transparent 70%);
+  }
+  .terminal { box-shadow: 0 24px 80px -24px rgba(0,0,0,.85), 0 0 0 1px inset rgba(255,255,255,.03); }
+  .meter i { display:block; height:100%; background:#F59E0B; transform-origin:left; transform:scaleX(.4461); }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .js .line-out { opacity: 0; transform: translateY(4px); }
+  .js .line-out.is-in { opacity: 1; transform: none; transition: opacity .25s ease, transform .25s ease; }
+  .caret { display:inline-block; width:8px; height:15px; background:rgb(var(--c-accent)); animation: blink 1s steps(1) infinite; vertical-align:-2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .js .line-out { opacity:1 !important; transform:none !important; transition:none !important; }
+    .caret { animation:none; }
+    html { scroll-behavior:auto; }
+  }
+  .nav-link { position:relative; }
+  .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:rgb(var(--c-accent)); transform:scaleX(0); transform-origin:right; transition:transform .25s ease, background-color .35s ease; }
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform:scaleX(1); transform-origin:left; }
+  .card-hover { transition: border-color .35s ease, transform .25s ease, background-color .35s ease, color .35s ease; }
+  .card-hover:hover { border-color: rgb(var(--c-accent) / .55); transform:translateY(-2px); }
+  .tile { background: linear-gradient(180deg, rgb(var(--c-ink) / .035), transparent); }
+  .faq summary { list-style: none; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq .marker { transition: transform .2s ease; }
+  .faq[open] .marker { transform: rotate(45deg); }
+  :focus-visible { outline: 2px solid rgb(var(--c-accent) / .8); outline-offset: 2px; }
+  code, pre, .mono { font-variant-ligatures:none; }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nervcode.github.io/#person",
+      "name": "никита",
+      "alternateName": ["nerv code", "nervcode", "@nervcoder"],
+      "url": "https://nervcode.github.io/",
+      "jobTitle": "фулстэк-разработчик, веб-дизайнер и автор telegram-канала nerv code",
+      "description": "фулстэк-разработчик, веб-дизайнер и автор telegram-канала nerv code. строит продукты, ботов и автоматизации через ии-агентов и делится рабочими конфигами.",
+      "knowsAbout": ["фулстэк-разработка", "веб-дизайн", "ии-агенты", "opencode", "deepseek", "kimi", "вайбкодинг", "промпты"],
+      "sameAs": [
+        "https://t.me/+hI-Qy0binFQzOTZi",
+        "https://t.me/nervcoder",
+        "https://vc.ru/ai/3293416-obzor-kimi-code-sozdanie-tg-bota-s-ii",
+        "https://vc.ru/ai/3277957-obzor-podpiski-kimi-preimushchestva-i-nedostatki-ispolzovaniya",
+        "https://vc.ru/ai/3308854-moushn-dizayn-s-kimi",
+        "https://teletype.in/@nervcode",
+        "https://teletype.in/@nervcode/0odUM_QqLI6",
+        "https://pikabu.ru/@nervcode"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nervcode.github.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "кто такой никита и что такое nerv code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "никита (@nervcoder) — фулстэк-разработчик, веб-дизайнер и автор telegram-канала nerv code. год без написания кода руками: строит продукты, ботов и автоматизации через ии-агентов, тестирует модели на реальных задачах и делится рабочими конфигами."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "что значит вайбкодинг без ручного написания кода?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "это подход, при котором агент проектирует архитектуру, пишет код, запускает тесты и исправляет ошибки по задаче и контексту. человек ставит цель, проверяет результат и принимает решения, а рутину делегирует ии-агентам."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "стоит ли брать подписку kimi plus за $19 для кодинга и дизайна?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "как замена claude или основному api — нет. в kimi есть жесткий общий месячный лимит, который сгорает за 1–2 дня активной работы (44.61% на одного тг-бота, ~7% на один баннер в kimi design). само приложение kimi code удобное и быстрое, но по соотношению цена/качество связка opencode + deepseek v4.1-flash выгоднее в десятки раз."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "как бесплатно использовать скиллы (skills) в kimi без траты лимитов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "рабочий лайфхак из тестов: переключаетесь на платную модель (k2.8, k3 или k3.1), выбираете нужный скилл, копируете его вызов (ctrl + c), возвращаетесь на бесплатную чат-модель и вставляете (ctrl + v) — модель обращается к скиллу без списания платного лимита."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "какой стек выбрать для вайбкодинга без ручного написания кода в 2026 году?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "консольный opencode + модели по api, в частности deepseek v4.1-flash: планирование, генерация кода и автотесты в одном рабочем цикле. связка закрывает большинство задач за пару центов и не упирается в лимиты подписок."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "что публикуется в telegram-канале nerv code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "закрытая база практики: готовые agents.md и skills для opencode, системные промпты для генерации кода и моушн-видео, честные замеры лимитов нейросетей и рабочие способы экономии на api."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bg-base text-ink font-sans antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-acid focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-[#0A0A0C]">к содержанию</a>
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-base lg:bg-base/95 lg:backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-5 lg:gap-8 lg:px-8">
+    <a href="#top" class="flex shrink-0 items-center font-mono text-[17px] font-semibold tracking-tight text-ink sm:text-[19px]">
+      <span class="text-ink">~/</span><span>nervcode</span><span class="ml-1.5 text-accent">$</span>
+    </a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="основная навигация">
+      <a class="nav-link rounded px-3 py-2 text-[15px] font-medium text-ink/90 hover:text-ink" href="#approach">подход</a>
+      <a class="nav-link rounded px-3 py-2 text-[15px] font-medium text-ink/90 hover:text-ink" href="#cases">кейсы</a>
+      <a class="nav-link rounded px-3 py-2 text-[15px] font-medium text-ink/90 hover:text-ink" href="#faq">faq</a>
+      <a class="nav-link rounded px-3 py-2 text-[15px] font-medium text-ink/90 hover:text-ink" href="#contact">подписка</a>
+    </nav>
+    <div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <button id="theme-toggle" type="button" class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded border border-line bg-panel px-2 font-mono text-[10px] text-ink hover:border-accent sm:px-3 sm:text-xs" aria-label="включить светлую тему" aria-pressed="false">
+        <span class="hidden text-muted sm:inline">theme:</span><span id="theme-value">dark</span>
+      </button>
+      <a href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener" class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded bg-acid px-2.5 font-mono text-xs font-medium text-[#0A0A0C] transition hover:bg-[#b6a6f2] sm:gap-2 sm:px-4 sm:text-sm">
+        <span class="sm:hidden">тгк</span><span class="hidden sm:inline">перейти в тгк</span>
+        <svg class="hidden h-3.5 w-3.5 sm:block" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button id="menu-btn" type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded border border-line text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="меню">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="relative z-10 hidden border-t border-line bg-base px-5 pb-5 pt-3 lg:hidden">
+    <nav class="grid gap-1" aria-label="мобильная навигация">
+      <a class="flex min-h-[44px] items-center rounded px-3 py-3 font-mono text-[15px] text-ink hover:bg-panel" href="#approach">подход</a>
+      <a class="flex min-h-[44px] items-center rounded px-3 py-3 font-mono text-[15px] text-ink hover:bg-panel" href="#cases">кейсы</a>
+      <a class="flex min-h-[44px] items-center rounded px-3 py-3 font-mono text-[15px] text-ink hover:bg-panel" href="#faq">faq</a>
+      <a class="flex min-h-[44px] items-center rounded px-3 py-3 font-mono text-[15px] text-ink hover:bg-panel" href="#contact">подписка</a>
+      <a href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener" class="mt-2 inline-flex h-11 items-center justify-center rounded bg-acid px-4 font-mono text-sm font-medium text-[#0A0A0C]">перейти в тгк</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="pt-16">
+  <section id="top" class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute inset-0 glow" aria-hidden="true"></div>
+    <div class="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-20">
+      <div class="max-w-xl">
+        <p class="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] text-muted">
+          <span class="inline-block h-2 w-2 rounded-full bg-acid" style="box-shadow:0 0 10px rgba(196,181,245,.8)"></span>
+          <span class="whitespace-nowrap">status: online</span>
+          <span class="text-muted/50" aria-hidden="true">|</span>
+          <span class="hidden whitespace-nowrap sm:inline">year_without_manual_code</span>
+          <span class="hidden text-muted/50 sm:inline" aria-hidden="true">|</span>
+          <span class="whitespace-nowrap">@nervcoder</span>
+        </p>
+        <h1 class="font-mono text-[clamp(28px,7.6vw,62px)] font-medium leading-[1.06] tracking-[-0.045em] text-ink [overflow-wrap:normal]">
+          nerv code — год без кода руками
+        </h1>
+        <p class="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-ink/80 lg:text-[18px]">
+          привет, я никита. строю продукты, ботов и автоматизации через ии-агентов (opencode, deepseek, kimi), тестирую модели на реальных задачах и делюсь рабочими конфигами в телеграм-канале.
+        </p>
+        <div class="mt-8">
+          <a href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 rounded bg-acid px-6 font-mono text-[15px] font-medium text-[#0A0A0C] transition hover:bg-[#b6a6f2]">
+            перейти в тгк -&gt;
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-muted">без воды, курсов и прогревов. только код, тесты и цифры.</p>
+        <dl class="mt-10 grid max-w-lg grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-6 sm:gap-x-6 sm:gap-y-5">
+          <div>
+            <dt class="font-mono text-[22px] font-medium leading-none text-ink">1 год</dt>
+            <dd class="mt-2 text-xs leading-relaxed text-muted">без написания кода руками</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[22px] font-medium leading-none text-ink">7 000+</dt>
+            <dd class="mt-2 text-xs leading-relaxed text-muted">человек ежемесячно читают мои статьи и разборы</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[22px] font-medium leading-none text-ink">1 день</dt>
+            <dd class="mt-2 text-xs leading-relaxed text-muted">в среднем на закрытие задачи через агентов</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[22px] font-medium leading-none text-ink">100%</dt>
+            <dd class="mt-2 text-xs leading-relaxed text-muted">рабочих процессов делегировано нейросетевым связкам</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="order-first grid-bg relative rounded-xl border border-line bg-panel p-5 sm:p-8 lg:order-none lg:p-10">
+        <div class="terminal overflow-hidden rounded-lg border border-line bg-term">
+          <div class="flex h-10 items-center gap-2 border-b border-line bg-termbar px-3.5">
+            <span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-muted/40"></i><i class="h-2.5 w-2.5 rounded-full bg-muted/40"></i><i class="h-2.5 w-2.5 rounded-full bg-muted/40"></i></span>
+            <span class="ml-2 truncate font-mono text-[13px] text-ink/80">~/nervcode — whoami</span>
+            <span class="ml-auto hidden font-mono text-[11px] text-muted sm:block">zsh</span>
+          </div>
+          <div class="p-4 font-mono text-[13px] leading-5 text-ink/75 sm:p-5">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">~/nervcode</span>
+              <span class="text-muted">$</span>
+              <span id="typed" class="text-ink">whoami</span><span id="caret" class="caret" aria-hidden="true"></span>
+            </div>
+            <div id="hero-out" class="mt-2 space-y-1">
+              <div class="line-out flex items-start gap-2.5 py-0.5"><span class="shrink-0 text-accent">&gt;</span><span class="min-w-0 break-words">автор: никита (@nervcoder)</span></div>
+              <div class="line-out flex items-start gap-2.5 py-0.5"><span class="shrink-0 text-accent">&gt;</span><span class="min-w-0 break-words">направление: фулстэк-разработка, веб-дизайн, ии-агенты</span></div>
+              <div class="line-out flex items-start gap-2.5 py-0.5"><span class="shrink-0 text-accent">&gt;</span><span class="min-w-0 break-words">подход: год без написания кода руками</span></div>
+              <div class="line-out flex items-start gap-2.5 py-0.5"><span class="shrink-0 text-accent">&gt;</span><span class="min-w-0 break-words">темы тгк: вайбкодинг, конфиги opencode/dsh, тесты моделей, промпты</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="border-b border-line py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-4xl">
+        <h2 class="font-mono text-[30px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[40px]">подход: мультиагентные связки вместо ручного кода и дорогих подписок</h2>
+        <p class="mt-5 max-w-3xl text-[17px] leading-relaxed text-ink/75">классический ручной кодинг уступает правильно настроенным агентам: умная модель (планировщик) проектирует архитектуру и задает вопросы, а быстрая и дешевая (исполнитель) пишет код и гоняет тесты.</p>
+        <p class="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink/75">мой основной рабочий стек — консольный opencode в связке с моделями по api, в частности deepseek v4.1-flash: он закрывает 90% задач за пару центов и не упирается в искусственные лимиты подписок вроде kimi plus за $19.</p>
+        <p class="mt-8 max-w-3xl border-t border-line pt-5 font-mono text-[13px] leading-relaxed text-ink/70">
+          веду блог под ником <span class="text-accent">nervcode</span> (nerv code) на
+          <a class="underline decoration-line underline-offset-4 hover:text-accent" href="https://vc.ru/ai/3308854-moushn-dizayn-s-kimi" target="_blank" rel="noopener">vc.ru</a>,
+          <a class="underline decoration-line underline-offset-4 hover:text-accent" href="https://pikabu.ru/@nervcode" target="_blank" rel="noopener">пикабу</a>,
+          <a class="underline decoration-line underline-offset-4 hover:text-accent" href="https://teletype.in/@nervcode" target="_blank" rel="noopener">teletype</a> и в
+          <a class="underline decoration-line underline-offset-4 hover:text-accent" href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener">telegram</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="border-b border-line py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="font-mono text-[30px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[40px]">реальные кейсы и замеры</h2>
+        <p class="mt-5 text-[17px] leading-relaxed text-ink/75">три сценария из практики: тг-бот, моушн-интро и стресс-тест подписки. только реальные цифры расхода лимитов.</p>
+      </div>
+
+      <div class="mt-12 grid gap-5">
+        <article class="card-hover overflow-hidden rounded-xl border border-line bg-panel">
+          <div class="border-b border-line p-5 sm:p-6">
+            <h3 class="text-[19px] font-medium tracking-[-0.01em] text-ink">тг-бот хелпер за 1 день (kimi code vs deepseek)</h3>
+            <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink/70"><span class="text-muted">задача:</span> собрать бота для ведения канала: умные заметки, анализ постов на недосказанность и забытые обещания, напоминания.</p>
+            <p class="mt-2 max-w-[70ch] text-sm leading-relaxed text-ink/70"><span class="text-muted">связка:</span> планировщик kimi k3.1 pro (high) + исполнитель kimi k2.8 preview (low) в десктопном kimi code.</p>
+          </div>
+          <div class="overflow-x-auto bg-term p-4 font-mono text-[12.5px] leading-5 sm:p-6 sm:text-[13px]">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">~/nervcode</span><span class="text-muted">$</span><span class="text-ink">run tg-helper --days 1</span>
+            </div>
+            <div class="mt-3 space-y-1">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 py-0.5">
+                <span class="meter block h-[3px] w-28 overflow-hidden rounded bg-track" aria-hidden="true"><i></i></span>
+                <span class="text-warn">44.61%</span><span class="text-muted">месячного лимита за $19</span>
+              </div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">бот готов за 1 день</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">ручные правки почти не нужны</span></div>
+            </div>
+          </div>
+          <div class="border-t border-line p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-xs text-muted">скриншоты бота</p>
+              <p class="font-mono text-[10px] text-muted">нажми, чтобы увеличить</p>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+              <button type="button" class="gallery-item group relative overflow-hidden rounded-[18px] border border-line bg-term p-1.5 text-left" data-full="./assets/bot-1.jpg" data-alt="скриншот telegram-бота, экран 1" aria-label="открыть скриншот бота, экран 1">
+                <span class="pointer-events-none absolute left-1/2 top-2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-line" aria-hidden="true"></span>
+                <img src="./assets/bot-1.jpg" alt="скриншот telegram-бота, экран 1" loading="lazy" decoding="async" class="aspect-[9/16] w-full rounded-[13px] object-cover object-top transition duration-300 group-hover:scale-[1.02]">
+              </button>
+              <button type="button" class="gallery-item group relative overflow-hidden rounded-[18px] border border-line bg-term p-1.5 text-left" data-full="./assets/bot-2.jpg" data-alt="скриншот telegram-бота, экран 2" aria-label="открыть скриншот бота, экран 2">
+                <span class="pointer-events-none absolute left-1/2 top-2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-line" aria-hidden="true"></span>
+                <img src="./assets/bot-2.jpg" alt="скриншот telegram-бота, экран 2" loading="lazy" decoding="async" class="aspect-[9/16] w-full rounded-[13px] object-cover object-top transition duration-300 group-hover:scale-[1.02]">
+              </button>
+              <button type="button" class="gallery-item group relative overflow-hidden rounded-[18px] border border-line bg-term p-1.5 text-left" data-full="./assets/bot-3.jpg" data-alt="скриншот telegram-бота, экран 3" aria-label="открыть скриншот бота, экран 3">
+                <span class="pointer-events-none absolute left-1/2 top-2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-line" aria-hidden="true"></span>
+                <img src="./assets/bot-3.jpg" alt="скриншот telegram-бота, экран 3" loading="lazy" decoding="async" class="aspect-[9/16] w-full rounded-[13px] object-cover object-top transition duration-300 group-hover:scale-[1.02]">
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-hover overflow-hidden rounded-xl border border-line bg-panel">
+          <div class="border-b border-line p-5 sm:p-6">
+            <h3 class="text-[19px] font-medium tracking-[-0.01em] text-ink">моушн-дизайн через код: kimi k3 против deepseek v4.1-flash</h3>
+            <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink/70"><span class="text-muted">задача:</span> сгенерировать 3d/моушн-интро для канала: сцена на three.js, рендер кадров в видео и саунд-дизайн по одному промпту.</p>
+          </div>
+          <div class="overflow-x-auto bg-term p-4 font-mono text-[12.5px] leading-5 sm:p-6 sm:text-[13px]">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">~/nervcode</span><span class="text-muted">$</span><span class="text-ink">render intro --prompt one</span>
+            </div>
+            <div class="mt-3 space-y-1">
+              <div class="flex items-center gap-2 py-0.5"><span class="text-warn">!</span><span class="text-ink/80">kimi k3 high: 1.5 часа, ~20% месячного лимита</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-muted">-</span><span class="text-ink/80">первый рендер за 25 минут негодный</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">deepseek v4.1-flash: рабочий результат за 5 минут</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">15 минут с учетом двух правок</span></div>
+            </div>
+          </div>
+          <div class="border-t border-line p-4 sm:p-6">
+            <p class="font-mono text-xs text-muted">демо · моушн-интро</p>
+            <div class="mt-3 overflow-hidden rounded-lg border border-line bg-term">
+              <div class="flex h-9 items-center gap-2 border-b border-line bg-termbar px-3">
+                <span class="flex gap-1.5" aria-hidden="true"><i class="h-2 w-2 rounded-full bg-muted/40"></i><i class="h-2 w-2 rounded-full bg-muted/40"></i><i class="h-2 w-2 rounded-full bg-muted/40"></i></span>
+                <span class="ml-1 truncate font-mono text-[11px] text-muted">nervcode-intro.mp4</span>
+              </div>
+              <video class="block h-auto max-h-[420px] w-full bg-black object-contain" controls playsinline preload="metadata">
+                <source src="./assets/nervcode-intro.mp4" type="video/mp4">
+                ваш браузер не поддерживает видео.
+              </video>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-hover overflow-hidden rounded-xl border border-line bg-panel">
+          <div class="border-b border-line p-5 sm:p-6">
+            <h3 class="text-[19px] font-medium tracking-[-0.01em] text-ink">стресс-тест подписки kimi plus ($19) и kimi design</h3>
+            <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink/70"><span class="text-muted">тест:</span> генерация баннеров, лендингов и матричных ascii-аватарок + сравнение с nano banana 2 и dall-e.</p>
+          </div>
+          <div class="overflow-x-auto bg-term p-4 font-mono text-[12.5px] leading-5 sm:p-6 sm:text-[13px]">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">~/nervcode</span><span class="text-muted">$</span><span class="text-ink">test kimi-design --banner</span>
+            </div>
+            <div class="mt-3 space-y-1">
+              <div class="flex items-center gap-2 py-0.5"><span class="text-warn">!</span><span class="text-ink/80">один простой баннер: ~7% месячного лимита</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-warn">!</span><span class="text-ink/80">до 5 минут раздумий и токены впустую</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">бесплатная k2.6: базовый дизайн через python-скрипт в .png</span></div>
+              <div class="flex items-center gap-2 py-0.5"><span class="text-accent">✓</span><span class="text-ink/80">без траты лимитов</span></div>
+            </div>
+          </div>
+          <div class="border-t border-line p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-xs text-muted">замер лимитов</p>
+              <p class="font-mono text-[10px] text-muted">нажми, чтобы увеличить</p>
+            </div>
+            <button type="button" class="gallery-item mt-3 block w-full overflow-hidden rounded-lg border border-line bg-term p-2 sm:p-3" data-full="./assets/kimi-limits.png" data-alt="скриншот замера лимитов kimi plus и kimi design" aria-label="открыть скриншот замера лимитов">
+              <img src="./assets/kimi-limits.png" alt="скриншот замера лимитов kimi plus и kimi design" loading="lazy" decoding="async" class="mx-auto h-auto max-h-[420px] w-full max-w-[555px] rounded object-contain">
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="border-b border-line py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="font-mono text-[30px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[40px]">faq: автор, вайбкодинг, стек и подписка</h2>
+      </div>
+
+      <div class="faq mt-12 grid max-w-4xl gap-3">
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">кто такой никита и что такое nerv code?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>никита (@nervcoder) — фулстэк-разработчик, веб-дизайнер и автор telegram-канала nerv code. год без написания кода руками: строит продукты, ботов и автоматизации через ии-агентов, тестирует модели на реальных задачах и делится рабочими конфигами.</span></p>
+          </div>
+        </details>
+
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">что значит вайбкодинг без ручного написания кода?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>это подход, при котором агент проектирует архитектуру, пишет код, запускает тесты и исправляет ошибки по задаче и контексту. человек ставит цель, проверяет результат и принимает решения, а рутину делегирует ии-агентам.</span></p>
+          </div>
+        </details>
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">стоит ли брать подписку kimi plus за $19 для кодинга и дизайна?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>как замена claude или основному api — нет. в kimi есть жесткий общий месячный лимит, который сгорает за 1–2 дня активной работы (44.61% на одного тг-бота, ~7% на один баннер в kimi design). само приложение kimi code удобное и быстрое, но по соотношению цена/качество связка opencode + deepseek v4.1-flash выгоднее в десятки раз.</span></p>
+          </div>
+        </details>
+
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">как бесплатно использовать скиллы (skills) в kimi без траты лимитов?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>рабочий лайфхак из тестов: переключаетесь на платную модель (k2.8, k3 или k3.1), выбираете нужный скилл, копируете его вызов (ctrl + c), возвращаетесь на бесплатную чат-модель и вставляете (ctrl + v) — модель обращается к скиллу без списания платного лимита.</span></p>
+          </div>
+        </details>
+
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">какой стек выбрать для вайбкодинга без ручного написания кода в 2026 году?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>консольный opencode + модели по api, в частности deepseek v4.1-flash: планирование, генерация кода и автотесты в одном рабочем цикле. связка закрывает большинство задач за пару центов и не упирается в лимиты подписок.</span></p>
+          </div>
+        </details>
+
+        <details class="group rounded-xl border border-line bg-panel open:border-accent/30">
+          <summary class="flex cursor-pointer items-start gap-3 p-5 font-mono text-[14px] leading-relaxed text-ink sm:p-6">
+            <span class="mt-0.5 shrink-0 text-accent">$</span>
+            <span class="min-w-0 flex-1">что публикуется в telegram-канале nerv code?</span>
+            <span class="marker mt-0.5 shrink-0 text-muted" aria-hidden="true">+</span>
+          </summary>
+          <div class="border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <p class="flex gap-3 text-[15px] leading-relaxed text-ink/75"><span class="shrink-0 font-mono text-accent">&gt;</span><span>закрытая база практики: готовые agents.md и skills для opencode, системные промпты для генерации кода и моушн-видео, честные замеры лимитов нейросетей и рабочие способы экономии на api.</span></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="mt-8">
+        <a href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 rounded bg-acid px-6 font-mono text-[15px] font-medium text-[#0A0A0C] transition hover:bg-[#b6a6f2]">
+          забрать конфиги и промпты в тгк -&gt;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-termfoot">
+    <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+      <div class="max-w-4xl">
+        <h2 class="font-mono text-[32px] font-medium leading-[1.08] tracking-[-0.04em] sm:text-[48px]">хватит платить за переоцененные подписки вслепую. подписывайся на nerv code.</h2>
+      </div>
+      <a href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener" class="mt-8 flex min-h-14 w-full items-center justify-between gap-3 rounded bg-acid px-5 py-3.5 font-mono text-[15px] font-medium text-[#0A0A0C] transition hover:bg-[#b6a6f2] sm:max-w-[640px] sm:px-6">
+        <span class="min-w-0">открыть ~/nervcode в telegram -&gt;</span>
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <div class="mt-16 grid gap-10 border-t border-line pt-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="#top" class="flex w-fit items-center font-mono text-[19px] font-semibold tracking-tight text-ink">
+            <span class="text-ink">~/</span><span>nervcode</span><span class="ml-1.5 text-accent">$</span>
+          </a>
+          <ul class="mt-4 space-y-3 text-[15px] leading-relaxed text-ink/70">
+            <li class="flex min-h-[44px] items-center">год без кода руками</li>
+            <li class="flex min-h-[44px] items-center">вайбкодинг</li>
+            <li class="flex min-h-[44px] items-center">ии-агенты</li>
+            <li class="flex min-h-[44px] items-center">веб-дизайн</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="font-mono text-xs text-muted">разделы</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-ink/80 transition hover:text-accent" href="#approach">подход</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="#cases">кейсы</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="#faq">faq</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="#contact">подписка</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="font-mono text-xs text-muted">полные разборы и площадки</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://teletype.in/@nervcode/0odUM_QqLI6" target="_blank" rel="noopener">полный обзор kimi plus и kimi code (teletype)</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://vc.ru/ai/3293416-obzor-kimi-code-sozdanie-tg-bota-s-ii" target="_blank" rel="noopener">сборка тг-бота за 1 день на kimi code (vc.ru)</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://vc.ru/ai/3277957-obzor-podpiski-kimi-preimushchestva-i-nedostatki-ispolzovaniya" target="_blank" rel="noopener">тест подписки kimi plus за $19 (vc.ru)</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://vc.ru/ai/3308854-moushn-dizayn-s-kimi" target="_blank" rel="noopener">моушн-дизайн через нейросети (vc.ru)</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://pikabu.ru/@nervcode" target="_blank" rel="noopener">пикабу: профиль автора</a></li>
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://t.me/nervcoder" target="_blank" rel="noopener">личка @nervcoder в telegram</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="font-mono text-xs text-muted">telegram</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-ink/80 transition hover:text-accent" href="https://t.me/+hI-Qy0binFQzOTZi" target="_blank" rel="noopener">перейти в тгк</a></li>
+            <li class="text-muted">@nervcoder</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>© 2026 nerv code</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="image-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="просмотр изображения" aria-hidden="true">
+  <button id="modal-close" type="button" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded border border-white/20 bg-black/50 text-white hover:border-white/50 sm:right-4 sm:top-4" aria-label="закрыть просмотр">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <img id="modal-image" alt="" class="max-h-[86svh] max-w-full rounded-lg border border-white/10 bg-panel object-contain shadow-2xl">
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeValue = document.getElementById('theme-value');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, persist) {
+      var light = theme === 'light';
+      root.classList.toggle('light', light);
+      root.dataset.theme = theme;
+      if (themeValue) themeValue.textContent = theme;
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-pressed', String(light));
+        themeBtn.setAttribute('aria-label', light ? 'включить тёмную тему' : 'включить светлую тему');
+      }
+      if (themeMeta) themeMeta.setAttribute('content', light ? '#F8FAFC' : '#0A0A0C');
+      if (persist) {
+        try { localStorage.setItem('nervcode-theme', theme); } catch (e) {}
+      }
+    }
+
+    applyTheme(root.classList.contains('light') ? 'light' : 'dark', false);
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        applyTheme(root.classList.contains('light') ? 'dark' : 'light', true);
+      });
+    }
+
+    var modal = document.getElementById('image-modal');
+    var modalImage = document.getElementById('modal-image');
+    var modalClose = document.getElementById('modal-close');
+    var lastFocus = null;
+
+    function openImage(trigger) {
+      if (!modal || !modalImage) return;
+      lastFocus = trigger;
+      modalImage.src = trigger.dataset.full || '';
+      modalImage.alt = trigger.dataset.alt || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (modalClose) modalClose.focus();
+    }
+
+    function closeImage() {
+      if (!modal || !modalImage) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('.gallery-item').forEach(function (item) {
+      item.addEventListener('click', function () { openImage(item); });
+    });
+    if (modal) {
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeImage();
+      });
+    }
+    if (modalClose) modalClose.addEventListener('click', closeImage);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeImage();
+    });
+
+    var btn = document.getElementById('menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden', open);
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          btn.setAttribute('aria-expanded', 'false');
+          menu.classList.add('hidden');
+        });
+      });
+    }
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = document.getElementById('typed');
+    var caret = document.getElementById('caret');
+    var out = document.getElementById('hero-out');
+    if (el && out) {
+      var full = el.textContent.trim();
+      if (reduce) {
+        out.querySelectorAll('.line-out').forEach(function (line) { line.classList.add('is-in'); });
+        if (caret) caret.style.display = 'none';
+      } else {
+        el.textContent = '';
+        var i = 0;
+        var timer = setInterval(function () {
+          el.textContent += full.charAt(i++);
+          if (i > full.length) {
+            clearInterval(timer);
+            if (caret) caret.style.display = 'none';
+            out.querySelectorAll('.line-out').forEach(function (line, n) {
+              setTimeout(function () { line.classList.add('is-in'); }, 120 + n * 90);
+            });
+          }
+        }, 45);
+      }
+    }
+
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var ro = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            ro.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      reveals.forEach(function (node) { ro.observe(node); });
+    } else {
+      reveals.forEach(function (node) { node.classList.add('is-in'); });
+    }
+  })();
+</script>
+</body>
+</html>
